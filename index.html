@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102523">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; connect-src 'none'; object-src 'none'; style-src 'self' 'unsafe-inline' file:; base-uri 'none'; form-action 'none'">
+<title>吕亚蒙 · 游戏数值策划作品集</title>
+<meta name="description" content="青州古寺战斗实机、酒馆战棋蒙特卡洛模拟、废土荒原拾取设计与皇室战争攻塔分析。">
+<link rel="stylesheet" href="screen.css">
+<script src="study.js" defer></script>
+<script src="cards.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></symbol>
+</svg>
+<header>
+ <div class="wrap header-inner">
+  <a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 2h32v32H2zM11 9h14v7H11zM9 21h18v7H9z"/></svg><b>吕亚蒙</b><span>游戏数值策划作品集</span></a>
+  <nav aria-label="作品导航"><a href="#battle" aria-current="location">青州古寺</a><a href="#naga">酒馆战棋</a><a href="#reforge">废土荒原</a><a href="#royale">皇室战争</a></nav>
+ </div>
+</header>
+<main>
+ <section id="battle" aria-labelledby="templeTitle">
+  <div class="scene">
+   <img src="media/temple.jpg" width="1600" height="900" fetchpriority="high" alt="《青州古寺》实机演示画面，朱温挥刀震地，背后展开金色战旗">
+   <div class="wrap">
+    <div class="scene-text">
+     <p class="kicker">UE5 武侠战斗原型</p>
+     <h1 id="templeTitle">青州古寺</h1>
+     <p>四次完美卸势，换来一次反击。<br>我为首领朱温设计了骑战与步战。反击总伤害相同，唐刀突进连斩，陌刀挑飞控场。</p>
+     <div class="links">
+      <a class="primary" href="https://www.bilibili.com/video/BV1JRSVz2EJj/" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7Z" fill="currentColor" stroke="none"/></svg>B 站实机演示</a>
+      <a href="#combat">战斗数值试算</a>
+     </div>
+     <a class="direct" href="https://www.bilibili.com/video/BV1JRSVz2EJj/" target="_blank" rel="noopener noreferrer">https://www.bilibili.com/video/BV1JRSVz2EJj/</a>
+    </div>
+   </div>
+  </div>
+  <div class="wrap scenes">
+   <div class="head"><h2>实机选段</h2><span class="caption">点击跳转至 B 站对应片段</span></div>
+   <div class="chapter-list">
+    <a href="https://www.bilibili.com/video/BV1JRSVz2EJj/?t=21" target="_blank" rel="noopener noreferrer"><img src="media/ride.jpg" alt="朱温骑战" width="560" height="316"><span>朱温骑战<time>00:21</time></span></a>
+    <a href="https://www.bilibili.com/video/BV1JRSVz2EJj/?t=292" target="_blank" rel="noopener noreferrer"><img src="media/guard.jpg" alt="角色格挡方向判定" width="560" height="316"><span>方向格挡<time>04:52</time></span></a>
+    <a href="https://www.bilibili.com/video/BV1JRSVz2EJj/?t=433" target="_blank" rel="noopener noreferrer"><img src="media/counter.jpg" alt="首领战中的连续反击" width="560" height="316"><span>双刀反击<time>07:13</time></span></a>
+   </div>
+   <p class="note">演示由脚本模拟操作，命中由游戏实时判定。部分过场由 AI 辅助制作。</p>
+  </div>
+  <div id="combat" class="light exhibit">
+   <div class="wrap">
+    <div class="head topic"><span class="kicker">青州古寺</span><div class="choices mini" role="group" aria-label="战斗试算切换"><button data-view="hits" aria-pressed="true">双刀反击</button><button data-view="life" aria-pressed="false">首领血量</button></div></div>
+    <div class="layout" id="hits">
+     <div class="intro">
+      <h2>相同的伤害，<br>不同的反击节奏</h2>
+      <p>朱温露出短暂破绽时，唐刀能迅速突进连斩。需要延长控制时，陌刀可以先挑飞，再接三刀追击。</p>
+      <p>两把刀的四段反击实测总伤害均为 <strong>246.4</strong>。把第一刀对齐，拖动时间轴，就能看到伤害如何随时间拉开差距。</p>
+     </div>
+     <div class="demo">
+      <div class="head"><h3>累计伤害</h3><span class="caption">菱形表示命中时刻</span></div>
+      <div class="bars" id="blades">
+       <div><p><b>唐刀</b><small id="fastCount"></small><strong id="fastTotal"></strong></p><div class="track" id="fastLine"></div></div>
+       <div><p><b>陌刀</b><small id="slowCount"></small><strong id="slowTotal"></strong></p><div class="track" id="slowLine"></div></div>
+      </div>
+      <div class="reading"><label for="period">首刀后经过</label><output id="timeOut" for="period"></output></div>
+      <div class="range"><input type="range" id="period" min="0" max="3000" step="1" value="650"><button id="replay" class="utility">重放</button></div>
+      <p class="note" id="diff"></p>
+     </div>
+    </div>
+    <div class="layout" id="life" hidden>
+     <div class="intro">
+      <h2>增加血量，<br>能多撑多久？</h2>
+      <p>我把骑战和步战分开统计，剔除过场演出和最后一击的溢出伤害，用实际扣血量除以交战时长，计算有效秒伤。</p>
+      <p>保持输出节奏不变，调高首领血量，看看这场战斗能延长多久。</p>
+      <a class="sheet" href="https://www.bilibili.com/video/BV1JRSVz2EJj/?t=576" target="_blank" rel="noopener noreferrer">在 B 站看数值复盘　09:36</a>
+     </div>
+     <div class="demo">
+      <div class="head"><h3>战斗时长试算</h3><div class="choices mini" role="group" aria-label="战斗阶段"><button data-phase="ride" aria-pressed="false">骑战</button><button data-phase="foot" aria-pressed="true">步战</button></div></div>
+      <div class="bars">
+       <div><p><b>实测</b><small id="hpBase"></small><strong id="hpTime"></strong></p><div class="track"><i id="hpBefore"></i></div></div>
+       <div><p><b>试算</b><small id="hpSet"></small><strong id="hpEst"></strong></p><div class="track"><i id="hpAfter"></i></div></div>
+      </div>
+      <div class="reading"><label for="hp">首领血量</label><output id="lifeOut" for="hp"></output></div>
+      <div class="range"><input type="range" id="hp" min="1200" max="4200" step="50" value="3000"><button id="hpReset" class="utility">实测值</button></div>
+      <p class="note" id="hpDiff"></p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="naga" aria-labelledby="nagaTitle">
+  <div class="wrap">
+   <div class="layout">
+    <div class="intro">
+     <p class="kicker">炉石传说 · 酒馆战棋</p>
+     <h2 id="nagaTitle">蓝调娜迦的<br>后期平衡</h2>
+     <p>蓝调和沙锤提供当回合的爆发，熔岩潜伏者把增益带到下一回合。要压低后期上限，又不削弱前期，应该改哪张牌？</p>
+     <p>我用蒙特卡洛模拟比较了三种方案。只将模型中熔岩潜伏者的增益留存率从 <strong>35% 降到 20%</strong>，四种环境下的末回合战力 P90 均下降约 6.5%，不带这张牌的阵容胜率不变。</p>
+     <div class="links">
+      <a class="primary" href="docs/naga.pdf" target="_blank" rel="noopener">查看分析案</a>
+      <a href="https://github.com/ruixuanxiansheng/MonteCarlo" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#code"/></svg>模拟源码</a>
+      <a href="docs/naga.xlsx" download="娜迦数值调参与验收.xlsx">调参验收表</a>
+     </div>
+    </div>
+    <div class="demo">
+     <div class="head">
+      <h2>战力成长曲线</h2>
+      <label class="dropdown"><select id="env" aria-label="模拟环境">
+       <option value="standard">标准对手</option><option value="new_seed">更换随机种子</option><option value="stronger">强化对手</option><option value="snapshots">人工阵容快照</option>
+      </select></label>
+     </div>
+     <div class="choices" role="group" aria-label="调参方案">
+       <button data-variant="retention" aria-pressed="true">降低熔岩留存</button>
+       <button data-variant="blue" aria-pressed="false">减缓蓝调成长</button>
+       <button data-variant="cast" aria-pressed="false">降低沙锤倍率</button>
+     </div>
+     <div class="legend"><span>阵容战力 P90</span><span>调整前</span><span>调整后</span></div>
+     <div id="chart"></div>
+     <div class="reading"><label for="turn" id="turnLabel">第 12 回合</label><span id="oldPower"></span><span id="newPower"></span></div>
+     <input type="range" id="turn" min="1" max="12" step="1" value="12" aria-label="比较不同回合的战力">
+     <p class="note">拖动滑块查看各回合的战力。P90 是战力分布的第 90 百分位，用来观察成长较快的对局。</p>
+    </div>
+   </div>
+   <div class="result">
+    <div class="head"><h2>方案验收</h2><span class="caption" id="variantTitle"></span></div>
+    <div class="facts">
+      <div><p>第 4 回合胜率变化</p><strong id="early"></strong><small>95% 置信区间下界不低于 −1 个百分点</small></div>
+      <div><p>第 12 回合战力 P90 变化</p><strong id="late"></strong><small>后期战力至少降低 5%</small></div>
+      <div><p>无熔岩阵容最差胜率变化</p><strong id="branch"></strong><small>降幅不超过 0.5 个百分点</small></div>
+    </div>
+    <p role="status" id="verdict"></p>
+    <details>
+     <summary>如何验证调参效果？</summary>
+     <div class="method">
+      <div>
+       <p>以 26.2 版本的卡牌为参照，用简化模型比较方案。留存率是模型参数，结果仅代表模拟环境。</p>
+       <p>让调参前后的阵容遇到相同的来牌和对手，逐局比较胜负。标准场景下每版模拟 4 万局，换用 64 组随机种子复验，比较第 12 回合胜率差的标准误。</p>
+       <a class="sheet" href="docs/pairing.csv" download="配对模拟_64组.csv">下载配对试验数据</a>
+      </div>
+      <div class="precision"><p>64 组标准误的均方根</p><div id="precision"></div></div>
+     </div>
+    </details>
+   </div>
+  </div>
+ </section>
+ <section id="reforge" class="light" aria-labelledby="wasteTitle">
+  <div class="wrap layout">
+   <div class="intro">
+    <p class="kicker">废土荒原 · 末日生存游戏原型</p>
+    <h2 id="wasteTitle">两件物品，<br>先捡哪件？</h2>
+    <p>脚边有一件物品，视线正前方还有一件。如果只选最近的物品，玩家即使转身瞄准另一件，也可能捡错。</p>
+    <p>我让距离和朝向一起影响拾取顺序。<strong>距离相近时，正对视线的物品优先。</strong>当它离得太远，手边的物品重新占优。</p>
+    <p>我也为角色、NPC 和载具制作了属性整理工具，让数值表与游戏配置可以自动核对。</p>
+   </div>
+   <div class="demo">
+    <div class="head"><h3>拾取优先级</h3><output for="rangeB" id="winner"></output></div>
+    <svg id="pick" viewBox="0 0 340 211" role="img" aria-label="玩家面向正上方。物品 A 在侧前方，物品 B 在正前方。">
+     <path d="M30 167 A140 140 0 0 1 310 167 M100 167 A70 70 0 0 1 240 167 M30 167H310" fill="none" stroke="#73998f" stroke-dasharray="4 3"/>
+     <path d="M170 167L119 37 A140 140 0 0 1 221 37 Z" fill="#12674f11"/>
+     <g id="near"><path d="M170 167L121.5 139" stroke="currentColor" stroke-width="2"/><circle cx="121.5" cy="139" r="9" fill="currentColor"/><text x="26" y="131">A　40 厘米</text></g>
+     <g id="ahead"><path id="projection" stroke="currentColor" stroke-width="2"/><circle id="marker" cx="170" r="9" fill="currentColor"/><text x="187" id="meterTag"></text></g>
+     <path d="M170 152L158 177L170 172L182 177Z" fill="#192f2a"/><text x="170" y="201" text-anchor="middle">玩家</text>
+    </svg>
+    <div class="reading"><label for="rangeB">正前方物品 B 的距离</label><output for="rangeB" id="rangeLabel"></output></div>
+    <div class="range"><input type="range" id="rangeB" min="25" max="100" step="1" value="70"><button id="rangeReset" class="utility">重置</button></div>
+    <p class="note" id="reason"></p>
+   </div>
+  </div>
+ </section>
+ <section id="royale" class="light" aria-labelledby="kingTitle">
+  <div class="wrap layout">
+   <div class="intro">
+    <p class="kicker">皇室战争 · 国际服</p>
+    <h2 id="kingTitle">野蛮人之王的<br>攻塔收益</h2>
+    <p>2026 年 12 月 16 日调整后，11 级野蛮人之王每刀多打 35 点，技能对塔却少打 144 点。两版各用一次技能，普攻次数相同时，<strong>新版打到第 5 刀才反超</strong>。</p>
+    <p>攻击间隔也从 1.5 秒缩短到 1.4 秒。在相同的时间内，新版有机会多砍一刀。切换到按时间比较，看看这会怎样改变结果。</p>
+    <div class="links">
+     <a class="primary" href="docs/royale.pdf" target="_blank" rel="noopener">查看分析案</a>
+     <a href="https://supercell.com/en/games/clashroyale/blog/release-notes/december-2026-balance-changes/" target="_blank" rel="noopener noreferrer">官方平衡公告</a>
+    </div>
+   </div>
+   <div class="demo">
+    <div class="head"><h3>对塔总伤害</h3><div class="choices mini" role="group" aria-label="攻塔比较方式"><button data-king="hits" aria-pressed="true">按次数</button><button data-king="time" aria-pressed="false">按时间</button></div></div>
+    <div class="bars">
+     <div><p><b>调整前</b><small id="preHits"></small><strong id="preTower"></strong></p><div class="track"><i id="preBar"></i></div></div>
+     <div><p><b>调整后</b><small id="postHits"></small><strong id="postTower"></strong></p><div class="track"><i id="postBar"></i></div></div>
+    </div>
+    <div class="reading"><label for="kingControl" id="kingLabel">普攻次数</label><output id="kingValue" for="kingControl"></output></div>
+    <div class="range"><input type="range" min="0" max="8" step="1" id="kingControl" value="5"><button type="button" id="resetKing">重置</button></div>
+    <p id="kingResult" role="status"></p>
+    <p class="note">按两版技能各命中一次、未狂暴且连续攻击的情况估算。时间从首刀命中算起，不计首刀前摇。</p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <div><b>吕亚蒙</b><span>中国矿业大学　计算机科学与技术　2028 届</span></div>
+  <a href="docs/portfolio.pdf" target="_blank" rel="noopener">四项作品合集（PDF）</a>
+  <a href="#top">回到顶部</a>
+ </div>
+</footer>
+</body>
+</html>
