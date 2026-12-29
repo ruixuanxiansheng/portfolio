@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
  const $=id=>document.getElementById(id);
+ if(location.protocol==='https:') document.querySelectorAll('a[href^="docs/"]').forEach(a=>{a.textContent=a.href;});
  const D=window.STUDY;
  const env=$('env'), turn=$('turn'), chart=$('chart');
  const group=(attr,cb)=>{
@@ -126,23 +127,52 @@
  }
  group('phase',v=>{stage=v;hp.value=v==='foot'?3000:2200;health()});
  hp.addEventListener('input',health);$('hpReset').addEventListener('click',()=>{hp.value=stage==='foot'?2800:2000;health()});health();
- const slider=$('rangeB');
- function pick(){
-   const cm=slider.valueAsNumber,y=167-1.4*cm;
-   const ahead=cm<=73;
-   $('projection').setAttribute('d','M170 167V'+y);
-   $('marker').setAttribute('cy',y);
-   $('meterTag').setAttribute('y',y+5);
-   $('rangeLabel').textContent=cm+' 厘米';
-   $('meterTag').textContent='B　'+cm+' 厘米';
-   $('near').classList.toggle('chosen',!ahead);
-   $('ahead').classList.toggle('chosen',ahead);
-   $('winner').textContent='优先拾取 '+(ahead?'B':'A');
-   $('reason').textContent='此处固定 A 在侧前方，仅改变 B 的距离。'+(ahead?(cm<=40?'B 正对玩家，距离也不比 A 远。':'虽然 B 稍远，但玩家正对着它，因此 B 优先。'):'B 太远，A 的距离优势超过了 B 的朝向优势。');
-   fill(slider);
+ const carry=[100,125,145,160,170,175],space=[260,320,400,500,620,760];
+ const knobs=['packLevel','storeLevel','trips'].map($);
+ function trajectory(id,data,idx,caption){
+   const plot=$(id),width=plot.clientWidth,height=148;
+   if(width<40)return;
+   const compact=width<177;
+   const xx=i=>14+(width-28)*i/5,yy=v=>111-84*(v-data[0])/(data[5]-data[0]);
+   const along=data.map((v,i)=>xx(i)+','+yy(v)).join(' ');
+   let s='<svg role="img" width="'+width+'" height="'+height+'" aria-label="'+caption+'，从零级至五级依次为'+data.join('、')+'份。当前'+idx+'级。">';
+   s+='<path d="M14 120 H'+(width-14)+'" stroke="currentColor" opacity=".33"/>';
+   s+='<polygon points="14,120 '+along+' '+(width-14)+',120" fill="currentColor" opacity=".055"/>';
+   s+='<polyline points="'+along+'" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>';
+   data.forEach((v,i)=>{
+     const x=xx(i),y=yy(v),on=i===idx;
+     s+='<path d="M'+x+' '+y+' V120" stroke="currentColor" opacity="'+(on?.65:.18)+'" stroke-dasharray="3,3"/>';
+     if(on)s+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="currentColor" opacity=".18"/>';
+     s+='<circle cx="'+x+'" cy="'+y+'" r="'+(on?5:3.4)+'" stroke="#f5f8f7" stroke-width="1.5" fill="currentColor"/>';
+     if(!compact||on||(i===0&&idx>1)||(i===5&&idx<4))s+='<text x="'+x+'" y="'+(y-12)+'" fill="currentColor" font-weight="'+(on?750:550)+'">'+v+'</text>';
+     s+='<text x="'+x+'" y="140" fill="'+(on?'currentColor':'#516760')+'" font-weight="'+(on?750:400)+'">'+i+'</text>';
+   });
+   plot.innerHTML=s+'</svg>';
  }
- slider.addEventListener('input',pick);
- $('rangeReset').addEventListener('click',()=>{slider.value=70;pick()});pick();
+ function growth(){
+   const [p,b,t]=knobs.map(k=>k.valueAsNumber);
+   knobs.forEach(fill);
+   $('packLabel').textContent=p+' 级';
+   $('storeLabel').textContent=b+' 级';
+   $('tripLabel').textContent=t+' 趟';
+   knobs.forEach((k,i)=>k.setAttribute('aria-valuetext',[$('packLabel').textContent,$('storeLabel').textContent,$('tripLabel').textContent][i]));
+   trajectory('packPlot',carry,p,'背包单趟载量');trajectory('storePlot',space,b,'仓库总容量');
+   const brought=carry[p]*t,cap=space[b],total=Math.min(brought,cap);
+   const pack=p<5?Math.min(carry[p+1]*t,cap)-total:null;
+   const store=b<5?Math.min(brought,space[b+1])-total:null;
+   const extra=n=>n===null?'已满级':'+'+n+' 份';
+   $('todayQty').textContent=total+' 份';
+   $('packGain').textContent=extra(pack);
+   $('storeGain').textContent=extra(store);
+   const choice=pack>0?'先升背包':store>0?'先扩仓库':p===5&&b===5?'两项均已满级':brought===cap?'需要同时升级':'单项升级无法增加入库量';
+   const after=pack>0||store>0?'升级后可存 '+(total+Math.max(pack||0,store||0))+' 份。':(p===5&&b===5?'':'可调整每日出勤趟数再比较。');
+   $('growthDetail').innerHTML='<strong>'+choice+'。</strong>每趟可带回 '+carry[p]+' 份，'+t+' 趟共 '+brought+' 份，仓库能存 '+cap+' 份。'+after;
+ }
+ knobs.forEach(k=>k.addEventListener('input',growth));
+ $('growthReset').addEventListener('click',()=>{knobs.forEach(k=>k.value=k.defaultValue);growth()});
+ window.addEventListener('resize',growth);
+ growth();
+
  function nav(){
    let current='#battle';
    for(const anchor of ['naga','reforge','royale'])if($(anchor).getBoundingClientRect().top<=innerHeight*.39)current='#'+anchor;

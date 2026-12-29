@@ -8,10 +8,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; connect-src 'none'; object-src 'none'; style-src 'self' 'unsafe-inline' file:; base-uri 'none'; form-action 'none'">
 <title>吕亚蒙 · 游戏数值策划作品集</title>
-<meta name="description" content="青州古寺战斗实机、酒馆战棋蒙特卡洛模拟、废土荒原拾取设计与皇室战争攻塔分析。">
-<link rel="stylesheet" href="screen.css">
+<meta name="description" content="青州古寺战斗实机、酒馆战棋蒙特卡洛模拟、废土荒原装备与庇护所成长曲线与皇室战争攻塔分析。">
+<link rel="stylesheet" href="screen.css?v=growth">
 <script src="study.js" defer></script>
-<script src="cards.js" defer></script>
+<script src="cards.js?v=growth" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -33,7 +33,7 @@
      <h1 id="templeTitle">青州古寺</h1>
      <p>四次完美卸势，换来一次反击。<br>我为首领朱温设计了骑战与步战。反击总伤害相同，唐刀突进连斩，陌刀挑飞控场。</p>
      <div class="links">
-      <a class="primary" href="https://www.bilibili.com/video/BV1JRSVz2EJj/" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7Z" fill="currentColor" stroke="none"/></svg>B 站实机演示</a>
+      <b>B 站实机演示</b>
       <a href="#combat">战斗数值试算</a>
      </div>
      <a class="direct" href="https://www.bilibili.com/video/BV1JRSVz2EJj/" target="_blank" rel="noopener noreferrer">https://www.bilibili.com/video/BV1JRSVz2EJj/</a>
@@ -41,11 +41,11 @@
    </div>
   </div>
   <div class="wrap scenes">
-   <div class="head"><h2>实机选段</h2><span class="caption">点击跳转至 B 站对应片段</span></div>
+   <div class="head"><h2>实机选段</h2><span class="caption">时间对应上方 B 站视频</span></div>
    <div class="chapter-list">
-    <a href="https://www.bilibili.com/video/BV1JRSVz2EJj/?t=21" target="_blank" rel="noopener noreferrer"><img src="media/ride.jpg" alt="朱温骑战" width="560" height="316"><span>朱温骑战<time>00:21</time></span></a>
-    <a href="https://www.bilibili.com/video/BV1JRSVz2EJj/?t=292" target="_blank" rel="noopener noreferrer"><img src="media/guard.jpg" alt="角色格挡方向判定" width="560" height="316"><span>方向格挡<time>04:52</time></span></a>
-    <a href="https://www.bilibili.com/video/BV1JRSVz2EJj/?t=433" target="_blank" rel="noopener noreferrer"><img src="media/counter.jpg" alt="首领战中的连续反击" width="560" height="316"><span>双刀反击<time>07:13</time></span></a>
+    <div class="still"><img src="media/ride.jpg" alt="朱温骑战" width="560" height="316"><span>朱温骑战<time>00:21</time></span></div>
+    <div class="still"><img src="media/guard.jpg" alt="角色格挡方向判定" width="560" height="316"><span>方向格挡<time>04:52</time></span></div>
+    <div class="still"><img src="media/counter.jpg" alt="首领战中的连续反击" width="560" height="316"><span>双刀反击<time>07:13</time></span></div>
    </div>
    <p class="note">演示由脚本模拟操作，命中由游戏实时判定。部分过场由 AI 辅助制作。</p>
   </div>
@@ -74,7 +74,7 @@
       <h2>增加血量，<br>能多撑多久？</h2>
       <p>我把骑战和步战分开统计，剔除过场演出和最后一击的溢出伤害，用实际扣血量除以交战时长，计算有效秒伤。</p>
       <p>保持输出节奏不变，调高首领血量，看看这场战斗能延长多久。</p>
-      <a class="sheet" href="https://www.bilibili.com/video/BV1JRSVz2EJj/?t=576" target="_blank" rel="noopener noreferrer">在 B 站看数值复盘　09:36</a>
+      <div class="linkline"><span>在 B 站看数值复盘　09:36</span><a href="https://www.bilibili.com/video/BV1JRSVz2EJj/?t=576" target="_blank" rel="noopener noreferrer">https://www.bilibili.com/video/BV1JRSVz2EJj/?t=576</a></div>
      </div>
      <div class="demo">
       <div class="head"><h3>战斗时长试算</h3><div class="choices mini" role="group" aria-label="战斗阶段"><button data-phase="ride" aria-pressed="false">骑战</button><button data-phase="foot" aria-pressed="true">步战</button></div></div>
@@ -98,11 +98,9 @@
      <h2 id="nagaTitle">蓝调娜迦的<br>后期平衡</h2>
      <p>蓝调和沙锤提供当回合的爆发，熔岩潜伏者把增益带到下一回合。要压低后期上限，又不削弱前期，应该改哪张牌？</p>
      <p>我用蒙特卡洛模拟比较了三种方案。只将模型中熔岩潜伏者的增益留存率从 <strong>35% 降到 20%</strong>，四种环境下的末回合战力 P90 均下降约 6.5%，不带这张牌的阵容胜率不变。</p>
-     <div class="links">
-      <a class="primary" href="docs/naga.pdf" target="_blank" rel="noopener">查看分析案</a>
-      <a href="https://github.com/ruixuanxiansheng/MonteCarlo" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#code"/></svg>模拟源码</a>
-      <a href="docs/naga.xlsx" download="娜迦数值调参与验收.xlsx">调参验收表</a>
-     </div>
+     <div class="sources"><div class="linkline"><span>平衡分析案（PDF）</span><a href="docs/naga.pdf" target="_blank" rel="noopener noreferrer">https://ruixuanxiansheng.github.io/portfolio/docs/naga.pdf</a></div>
+      <div class="linkline"><span>模拟源码</span><a href="https://github.com/ruixuanxiansheng/MonteCarlo" target="_blank" rel="noopener noreferrer">https://github.com/ruixuanxiansheng/MonteCarlo</a></div>
+      <div class="linkline"><span>调参验收表（Excel）</span><a href="docs/naga.xlsx" download="娜迦数值调参与验收.xlsx">https://ruixuanxiansheng.github.io/portfolio/docs/naga.xlsx</a></div></div>
     </div>
     <div class="demo">
      <div class="head">
@@ -137,7 +135,7 @@
       <div>
        <p>以 26.2 版本的卡牌为参照，用简化模型比较方案。留存率是模型参数，结果仅代表模拟环境。</p>
        <p>让调参前后的阵容遇到相同的来牌和对手，逐局比较胜负。标准场景下每版模拟 4 万局，换用 64 组随机种子复验，比较第 12 回合胜率差的标准误。</p>
-       <a class="sheet" href="docs/pairing.csv" download="配对模拟_64组.csv">下载配对试验数据</a>
+       <div class="linkline"><span>配对试验数据（CSV）</span><a href="docs/pairing.csv" download="配对模拟_64组.csv">https://ruixuanxiansheng.github.io/portfolio/docs/pairing.csv</a></div>
       </div>
       <div class="precision"><p>64 组标准误的均方根</p><div id="precision"></div></div>
      </div>
@@ -148,27 +146,39 @@
  <section id="reforge" class="light" aria-labelledby="wasteTitle">
   <div class="wrap layout">
    <div class="intro">
-    <p class="kicker">废土荒原 · 末日生存游戏原型</p>
-    <h2 id="wasteTitle">两件物品，<br>先捡哪件？</h2>
-    <p>脚边有一件物品，视线正前方还有一件。如果只选最近的物品，玩家即使转身瞄准另一件，也可能捡错。</p>
-    <p>我让距离和朝向一起影响拾取顺序。<strong>距离相近时，正对视线的物品优先。</strong>当它离得太远，手边的物品重新占优。</p>
-    <p>我也为角色、NPC 和载具制作了属性整理工具，让数值表与游戏配置可以自动核对。</p>
+    <p class="kicker">废土荒原 · 装备与庇护所成长</p>
+    <h2 id="wasteTitle">先升背包，<br>还是扩建仓库？</h2>
+    <p>如果今天只能升级一次，怎样才能让玩家多存下物资？我把背包的单趟载量和庇护所的仓库容量放在一起比较。</p>
+    <p>两者都在 2 级时，<strong>每天跑两趟，升级背包能多存 30 份。跑三趟，扩建仓库能多存 35 份。</strong>这时再升背包，当天还能多存 45 份。</p>
+    <p>背包每升一级增加的载量从 25 份逐步减到 5 份。仓库的单级扩容从 60 份增到 140 份，为后期更频繁的外出留出空间。</p>
+    <div class="assume"><b>设计试算 · 示例参数，非游戏实测</b>按同种物资计，背包载量已扣除随身装备。假设每日出发前清空仓库，每趟满载且途中不消耗物资，两项本次升级的材料成本相同。</div>
    </div>
-   <div class="demo">
-    <div class="head"><h3>拾取优先级</h3><output for="rangeB" id="winner"></output></div>
-    <svg id="pick" viewBox="0 0 340 211" role="img" aria-label="玩家面向正上方。物品 A 在侧前方，物品 B 在正前方。">
-     <path d="M30 167 A140 140 0 0 1 310 167 M100 167 A70 70 0 0 1 240 167 M30 167H310" fill="none" stroke="#73998f" stroke-dasharray="4 3"/>
-     <path d="M170 167L119 37 A140 140 0 0 1 221 37 Z" fill="#12674f11"/>
-     <g id="near"><path d="M170 167L121.5 139" stroke="currentColor" stroke-width="2"/><circle cx="121.5" cy="139" r="9" fill="currentColor"/><text x="26" y="131">A　40 厘米</text></g>
-     <g id="ahead"><path id="projection" stroke="currentColor" stroke-width="2"/><circle id="marker" cx="170" r="9" fill="currentColor"/><text x="187" id="meterTag"></text></g>
-     <path d="M170 152L158 177L170 172L182 177Z" fill="#192f2a"/><text x="170" y="201" text-anchor="middle">玩家</text>
-    </svg>
-    <div class="reading"><label for="rangeB">正前方物品 B 的距离</label><output for="rangeB" id="rangeLabel"></output></div>
-    <div class="range"><input type="range" id="rangeB" min="25" max="100" step="1" value="70"><button id="rangeReset" class="utility">重置</button></div>
-    <p class="note" id="reason"></p>
+   <div class="demo growth">
+    <div class="head"><h3>升级收益试算</h3><button id="growthReset" class="utility" type="button">重置</button></div>
+    <div class="twin">
+     <div class="series carry">
+      <div><label for="packLevel">角色背包</label><output for="packLevel" id="packLabel"></output></div>
+      <small>每趟可载量（份）</small>
+      <div id="packPlot" class="growthplot"></div>
+      <input type="range" min="0" max="5" step="1" value="2" id="packLevel" aria-label="背包等级">
+     </div>
+     <div class="series depot">
+      <div><label for="storeLevel">庇护所仓库</label><output for="storeLevel" id="storeLabel"></output></div>
+      <small>仓储容量（份）</small>
+      <div id="storePlot" class="growthplot"></div>
+      <input type="range" min="0" max="5" step="1" value="2" id="storeLevel" aria-label="仓库等级">
+     </div>
+    </div>
+    <div class="trip-control"><label for="trips">每日出勤</label><input type="range" min="2" max="5" step="1" value="3" id="trips"><output for="trips" id="tripLabel"></output></div>
+    <div class="balance" aria-live="polite">
+     <div class="returns"><div>今日入库<strong id="todayQty"></strong></div><div>背包升一级<strong id="packGain"></strong></div><div>仓库升一级<strong id="storeGain"></strong></div></div>
+     <p id="growthDetail"></p>
+    </div>
+    <p class="note">拖动滑块调整等级和出勤趟数。两图纵轴刻度不同，横轴均为等级。当天可入库的数量取运回总量和仓库容量中的较小值。</p>
    </div>
   </div>
  </section>
+
  <section id="royale" class="light" aria-labelledby="kingTitle">
   <div class="wrap layout">
    <div class="intro">
@@ -176,10 +186,8 @@
     <h2 id="kingTitle">野蛮人之王的<br>攻塔收益</h2>
     <p>2026 年 12 月 16 日调整后，11 级野蛮人之王每刀多打 35 点，技能对塔却少打 144 点。两版各用一次技能，普攻次数相同时，<strong>新版打到第 5 刀才反超</strong>。</p>
     <p>攻击间隔也从 1.5 秒缩短到 1.4 秒。在相同的时间内，新版有机会多砍一刀。切换到按时间比较，看看这会怎样改变结果。</p>
-    <div class="links">
-     <a class="primary" href="docs/royale.pdf" target="_blank" rel="noopener">查看分析案</a>
-     <a href="https://supercell.com/en/games/clashroyale/blog/release-notes/december-2026-balance-changes/" target="_blank" rel="noopener noreferrer">官方平衡公告</a>
-    </div>
+    <div class="sources"><div class="linkline"><span>攻塔收益分析案（PDF）</span><a href="docs/royale.pdf" target="_blank" rel="noopener noreferrer">https://ruixuanxiansheng.github.io/portfolio/docs/royale.pdf</a></div>
+     <div class="linkline"><span>官方平衡公告</span><a href="https://supercell.com/en/games/clashroyale/blog/release-notes/december-2026-balance-changes/" target="_blank" rel="noopener noreferrer">https://supercell.com/en/games/clashroyale/blog/release-notes/december-2026-balance-changes/</a></div></div>
    </div>
    <div class="demo">
     <div class="head"><h3>对塔总伤害</h3><div class="choices mini" role="group" aria-label="攻塔比较方式"><button data-king="hits" aria-pressed="true">按次数</button><button data-king="time" aria-pressed="false">按时间</button></div></div>
@@ -198,7 +206,7 @@
 <footer>
  <div class="wrap">
   <div><b>吕亚蒙</b><span>中国矿业大学　计算机科学与技术　2028 届</span></div>
-  <a href="docs/portfolio.pdf" target="_blank" rel="noopener">四项作品合集（PDF）</a>
+  <div class="linkline"><span>四项作品合集（PDF）</span><a href="docs/portfolio.pdf" target="_blank" rel="noopener noreferrer">https://ruixuanxiansheng.github.io/portfolio/docs/portfolio.pdf</a></div>
   <a href="#top">回到顶部</a>
  </div>
 </footer>
